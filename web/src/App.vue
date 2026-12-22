@@ -61,8 +61,11 @@ async function quit() {
         <RouterLink class="rail-item" :class="{ 'rail-current': route.meta.source }" :to="{ name: 'history' }" aria-label="聊天记录" data-label="聊天记录">
           <WorkspaceIcon name="history" />
         </RouterLink>
+        <RouterLink class="rail-item" :class="{ 'rail-current': route.meta.friend }" :to="{ name: 'friends' }" aria-label="好友年度" data-label="好友年度">
+          <WorkspaceIcon name="friends" />
+        </RouterLink>
       </div>
-      <div v-if="id && route.name !== 'unavailable'" class="rail-group rail-steps" aria-label="当前报告">
+      <div v-if="id && route.name !== 'unavailable' && !route.meta.friend" class="rail-group rail-steps" aria-label="当前报告">
         <RouterLink v-for="step in steps" :key="step.name" class="rail-item" :to="{ name: step.name, params: { id } }" :aria-label="step.label" :data-label="step.label">
           <WorkspaceIcon :name="step.name" />
         </RouterLink>
@@ -83,7 +86,7 @@ async function quit() {
         </div>
       </div>
     </nav>
-    <main class="app-main" :class="{ 'editor-main': route.name === 'editor' }">
+    <main class="app-main" :class="{ 'editor-main': route.name === 'editor' || route.name === 'friend-report' }">
       <p v-if="exitError" class="desk-alert app-alert" role="alert">{{ exitError }} <button class="btn btn-sm" @click="exitError = ''">关闭</button></p>
       <div v-if="exited" class="desk-page"><h1>GroupRecap 已退出</h1><p class="muted">现在可以关闭此页面。</p></div>
       <RouterView v-else v-slot="{ Component, route: current }">

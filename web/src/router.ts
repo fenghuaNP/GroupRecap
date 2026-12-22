@@ -10,6 +10,8 @@ export const router = createRouter({
     { path: '/new', redirect: '/qq' },
     { path: '/wechat', name: 'wechat', component: () => import('./views/WechatAcquire.vue'), meta: { title: '从微信获取', source: true } },
     { path: '/history', name: 'history', component: () => import('./views/History.vue'), meta: { title: '聊天记录' } },
+    { path: '/friends', name: 'friends', component: () => import('./views/Friends.vue'), meta: { title: '好友年度', friend: true } },
+    { path: '/friends/:id/report', name: 'friend-report', component: () => import('./views/FriendReport.vue'), meta: { title: '双人年度报告', friend: true } },
     { path: '/reports/:id/candidates', name: 'candidates', component: () => import('./views/TextAudit.vue'), props: true, meta: { title: '文字审核' } },
     { path: '/reports/:id/template', name: 'theme', component: () => import('./views/ChooseTemplate.vue'), props: true, meta: { title: '选模板', reviewed: true } },
     { path: '/reports/:id/edit', name: 'editor', component: () => import('./views/ReportEditor.vue'), props: true, meta: { title: '编辑报告', reviewed: true } },
