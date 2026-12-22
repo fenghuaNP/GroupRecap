@@ -38,8 +38,10 @@ from .api.ai_manual import router as ai_manual_router
 from .deliver.ai_jobs import Jobs as AiCopyJobs
 from .api.media import router as media_router
 from .api.napcat import router as napcat_router
+from .api.friends import router as friends_router
 from .napcat.runtime import AUTO_PREPARE_SETTING, Runtime, error_message as napcat_error_message
 from .napcat.history import Tasks
+from .friends.history import FriendTasks
 from contextlib import asynccontextmanager, suppress
 from starlette.concurrency import run_in_threadpool
 from .infra import db as db_module
@@ -70,6 +72,7 @@ def create_app(data_dir: Optional[str] = None, *, auto_check_updates: bool = Fal
 
     runtime = Runtime(data_paths)
     history_tasks = Tasks(runtime, recover=trial_event is None)
+    friend_tasks = FriendTasks(runtime)
     ai_copy_jobs = AiCopyJobs(database, data_paths)
     export_jobs = ExportJobs()
     trial_ready = threading.Event()
@@ -118,6 +121,7 @@ def create_app(data_dir: Optional[str] = None, *, auto_check_updates: bool = Fal
             await run_in_threadpool(app.state.analysis_supervisor.close)
             await run_in_threadpool(ai_copy_jobs.close)
             await run_in_threadpool(history_tasks.close)
+            await run_in_threadpool(friend_tasks.close)
             await run_in_threadpool(runtime.close)
 
     app = FastAPI(title="GroupRecap", version=__version__, docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan,
@@ -137,6 +141,7 @@ def create_app(data_dir: Optional[str] = None, *, auto_check_updates: bool = Fal
     app.state.media_jobs = JobRegistry()
     app.state.napcat = runtime
     app.state.napcat_tasks = history_tasks
+    app.state.friend_tasks = friend_tasks
     app.state.text_review_sources = ReviewSourceCache()
 
     if desktop_update or trial_event:
@@ -181,6 +186,7 @@ def create_app(data_dir: Optional[str] = None, *, auto_check_updates: bool = Fal
     app.include_router(ai_manual_router)
     app.include_router(media_router)
     app.include_router(napcat_router)
+    app.include_router(friends_router)
 
     dist = _web_dist()
     if dist is not None:

@@ -137,6 +137,10 @@ desktop.ini
 _srv.err
 _srv.log
 
+# ---- 本地验收、NapCat 运行目录与隐私数据（绝不上传）----
+validation/
+napcat-runtime/
+
 # NapCat adapter reference data and its license.
 !/app/ingest/data/
 /app/ingest/data/*

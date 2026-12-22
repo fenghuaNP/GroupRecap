@@ -8,6 +8,7 @@ import { performance } from 'node:perf_hooks';
 let server;
 const MAX_RESPONSE = 48 * 1024 * 1024;
 const decimal = (x) => typeof x === 'string' && /^[0-9]{1,24}$/.test(x);
+const validUid = (x) => typeof x === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(x);
 const replacer = (_, x) => typeof x === 'bigint' ? x.toString() : x instanceof Map ? Object.fromEntries(x) : x instanceof Set ? [...x] : x;
 function fail(code) { throw Object.assign(new Error(code), { code }); }
 function account(core) {
@@ -61,7 +62,8 @@ export function makeHandler(core, token) {
     }
     if (req.method === 'GET' && req.url === '/status') {
       send(200, { service: 'groupreport-napcat', protocol: 1, account: account(core), busy,
-        capabilities: { history: typeof core.context?.session?.getMsgService()?.queryMsgsWithFilterEx === 'function', images: !!core.apis?.FileApi } });
+        capabilities: { history: typeof core.context?.session?.getMsgService()?.queryMsgsWithFilterEx === 'function',
+          friends: typeof core.apis?.FriendApi?.getBuddyV2SimpleInfoMap === 'function', images: !!core.apis?.FileApi } });
       return;
     }
     if (req.method !== 'POST' || req.url !== '/query') { send(404, { error: 'not_found' }); return; }
@@ -86,8 +88,8 @@ export function makeHandler(core, token) {
       if (p.account !== before) fail('account_changed');
       const count = p.count ?? 100;
       if (!Number.isInteger(count) || count < 1 || count > 2000) fail('invalid_count');
-      // One pacing budget covers history, groups and media from every backend
-      // client. Hold the gate while waiting; a client timeout never adds work.
+      // One pacing budget covers history, groups, friends and media from every
+      // backend client. Hold the gate while waiting; a timeout never adds work.
       const delay = nextQueryAt - performance.now();
       if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay));
       if (account(core).uin !== before) fail('account_changed');
@@ -96,6 +98,27 @@ export function makeHandler(core, token) {
       let result;
       if (p.op === 'groups') {
         result = await core.apis.GroupApi.getGroups(false);
+      } else if (p.op === 'friends') {
+        const buddies = await core.apis.FriendApi.getBuddyV2SimpleInfoMap();
+        result = Array.from(buddies.values()).map(value => ({
+          id: String(value.coreInfo?.uin || ''), uid: String(value.coreInfo?.uid || ''),
+          nickname: String(value.coreInfo?.nick || ''), remark: String(value.coreInfo?.remark || ''),
+        })).filter(value => decimal(value.id) && validUid(value.uid));
+      } else if (p.op === 'friendHistory') {
+        if (!validUid(p.uid)) fail('invalid_friend');
+        if (!Number.isSafeInteger(p.start) || !Number.isSafeInteger(p.end) || p.start < 0 || p.end < p.start || !decimal(p.cursor || '0')) fail('invalid_range');
+        const peer = { chatType: 1, peerUid: p.uid, guildId: '' };
+        const service = core.context.session.getMsgService();
+        // Filtered queries locate segment edges. C2C pagination uses the native
+        // sequence API because this QQ build ignores filtered cursors for friends.
+        // Conversation-preview pages never decide that an annual capture is complete.
+        result = p.mode === 'seq'
+          ? await service.getMsgsBySeqAndCount(peer, p.cursor || '0', count, true, p.ascending === true)
+          : await service.queryMsgsWithFilterEx('0', '0', p.cursor || '0', {
+            chatInfo: peer, filterMsgType: [], filterSendersUid: [],
+            filterMsgFromTime: String(p.start), filterMsgToTime: String(p.end),
+            isReverseOrder: p.ascending === true, isIncludeCurrent: true, pageLimit: count,
+          });
       } else {
         if (!decimal(p.group)) fail('invalid_group');
         const peer = { chatType: 2, peerUid: p.group, guildId: '' };
@@ -129,8 +152,6 @@ export function makeHandler(core, token) {
           if (!element || !decimal(String(element.elementId))) fail('image_not_found');
           // URL and local path stay on the private backend connection.
           let url = '', path = '';
-          // Downloads use QQ first. Resolve access URLs only when explicitly
-          // requested (or by an older URL-only client).
           if (p.url === true || p.download !== true) {
             try { url = await imageUrl(element.picElement, before); } catch {}
           }
@@ -153,7 +174,7 @@ export function makeHandler(core, token) {
       // Native error messages may contain signed URLs or message bodies.
       send(502, { error: ['offline', 'account_changed', 'image_not_found'].includes(e.code) ? e.code : 'native_query_failed' });
     } finally {
-      if (acquired) busy = false; // held until native Promise settles, even after client timeout
+      if (acquired) busy = false;
     }
   };
 }
