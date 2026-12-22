@@ -7,6 +7,7 @@ const paths: Record<string, string> = {
   more: 'M6 12h.01M12 12h.01M18 12h.01',
   search: 'M16 16l4 4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z',
   history: 'M3 5h7l2 2h9v13H3zM7 11h10m-10 4h7',
+  friends: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7-1a3 3 0 1 0 0-6m-6 9c-4 0-7 2-7 5v2h12v-2c0-3-3-5-5-5zm5 0c3 0 6 1.5 6 4v2h-4v-2c0-1.7-.8-3-2-4z',
   connection: 'M8 16l-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m2 6a3 3 0 0 0 4 0l4-4a3 3 0 0 0-4-4l-1 1m-8 8 8-8',
   reports: 'M4 6h16v14H4zM8 3h8M8 11h8m-8 4h5',
   new: 'M12 5v14M5 12h14',

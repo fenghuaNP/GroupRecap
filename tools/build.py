@@ -101,16 +101,21 @@ def version() -> str:
     return "0.0.0"
 
 
-def jieba_fast_dir() -> Path:
-    """jieba_fast 的安装目录（要手工把 dict.txt 打进去）。"""
+def jieba_dictionary() -> tuple[Path, str]:
+    """返回分词词典及打包目标，与运行时的 jieba_fast / jieba 回退一致。"""
 
-    import jieba_fast  # noqa: PLC0415 - 只在构建期需要
+    try:
+        import jieba_fast  # noqa: PLC0415 - 只在构建期需要
+    except ImportError:
+        import jieba  # noqa: PLC0415 - 无 C++ 编译环境时使用纯 Python 回退
 
-    return Path(jieba_fast.__file__).resolve().parent
+        return Path(jieba.__file__).resolve().parent / "dict.txt", "jieba"
+    return Path(jieba_fast.__file__).resolve().parent / "dict.txt", "jieba_fast"
 
 
 def pyinstaller_args(*, windowed: bool) -> list[str]:
     ver = version()
+    dictionary, dictionary_package = jieba_dictionary()
     args = [
         "--noconfirm",
         "--clean",
@@ -134,9 +139,8 @@ def pyinstaller_args(*, windowed: bool) -> list[str]:
         # 与 copy_templates() 摆到 exe 同级，而 template_root() / _web_dist() 只看
         # program_dir()（= exe 目录），从不读 _MEIPASS。加了 --add-data 只会在
         # _internal/ 里再多一份一模一样的，实测白占 3.0 MiB。
-        # jieba_fast 的词典不在包里自带 hook（PyInstaller 只认识 jieba），
-        # 不加这一条，冻结后第一次分词就会 FileNotFoundError。
-        "--add-data", f"{jieba_fast_dir() / 'dict.txt'}{os.pathsep}jieba_fast",
+        # 两种分词后端的词典都要显式随包；没有 C++ 编译环境时使用纯 Python jieba。
+        "--add-data", f"{dictionary}{os.pathsep}{dictionary_package}",
     ]
     for mod in EXCLUDES:
         args += ["--exclude-module", mod]
