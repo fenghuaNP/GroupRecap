@@ -5,11 +5,11 @@
   </picture>
 </p>
 
-<h1 align="center">把群聊做成一份可以分享的回顾</h1>
+<h1 align="center">把群聊和好友私聊做成年度回顾</h1>
 
 <p align="center">
   在本机整理 QQ 和 Windows 微信聊天记录，从作息、热词和表情包里挑出值得回看的故事。<br>
-  校对统计、排好版式，再把群聊报告和个人回顾分享成网页或海报。
+  生成群聊报告、个人回顾与双人好友年度，分享成网页、海报或独立 HTML。
 </p>
 
 <p align="center">
@@ -20,26 +20,28 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ZiHuixi/GroupRecap/releases"><img alt="发布版本" src="https://img.shields.io/github/v/release/ZiHuixi/GroupRecap?include_prereleases&amp;style=flat-square"></a>
-  <a href="https://github.com/ZiHuixi/GroupRecap/actions/workflows/ci.yml"><img alt="持续集成测试" src="https://github.com/ZiHuixi/GroupRecap/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/ZiHuixi/GroupRecap"><img alt="衍生自 ZiHuixi/GroupRecap" src="https://img.shields.io/badge/%E8%A1%8D%E7%94%9F%E8%87%AA-ZiHuixi%2FGroupRecap-237a70?style=flat-square"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square">
   <a href="LICENSE"><img alt="GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0--only-237a70?style=flat-square"></a>
 </p>
+
+> **衍生项目说明**：本仓库是 [ZiHuixi/GroupRecap](https://github.com/ZiHuixi/GroupRecap) 的衍生修改版，基于原项目学习参考，增加好友私聊年度总结及聊天记录读取稳定性修复。感谢原作者 **ZiHuixi** 与协作者 **yujingkun1** 以 **GPL-3.0-only** 开源原项目。本仓库不是原作者的官方发布版，原项目的版权与第三方声明均予保留。
 
 <p align="center">
   <a href="#核心特色">核心特色</a> ·
   <a href="#内置主题">内置主题</a> ·
   <a href="#使用指南">使用指南</a> ·
+  <a href="#好友年度使用指南">好友年度</a> ·
   <a href="#报告可以看什么">分析内容</a> ·
   <a href="#隐私与数据">隐私与数据</a> ·
-  <a href="#常见问题">常见问题</a> ·
   <a href="#技术与开发">技术与开发</a>
 </p>
 
 ## 核心特色
 
-- **多来源支持（QQ 与 Windows 微信）**。Windows 完整包内置托管 NapCat（QQ）与 Windows 微信 4.x 原生只读采集；macOS / Linux 可从源码运行，并通过外部 NapCat 桥接获取 QQ 群聊。
-- **群聊与个人双视角**。在 **24 个域、162 个分析项**中回看发言作息、互动搭档、群内梗和表情使用。个人回顾共用一套版式，每位成员看到的是自己的数据。
+- **多来源支持（QQ 与 Windows 微信）**。Windows 完整包内置托管 NapCat（QQ）与 Windows 微信 4.x 原生只读采集；macOS / Linux 可从源码运行，并通过外部 NapCat 桥接获取 QQ 群聊。好友年度目前使用 QQ 私聊记录。
+- **群聊、个人与好友三重视角**。群聊与个人回顾覆盖 **24 个域、162 个分析项**；好友年度把两人的私聊整理成 **34 页**报告，包含时间节奏、双方性格侧写、关系阶段、主要话题、互动纪录和值得纪念的节点。
+- **好友记录可续传，报告可单独导出**。在好友页面直接连接 QQ、读取好友列表并选择年份；支持暂停、断点续传和重新获取。报告可翻页预览、点击高频词查看双方使用次数，并导出为独立 HTML。
 - **统计可追溯，文字可以校对**。在「文字审核」查原文、核对计数，调整合词、拆分、归并和排除规则。常用合词可存入本机群词库，供同一群下次分析使用。
 - **表情包和原图可以补取**。分析区分自带表情、商城表情、群友发过的表情包和 Unicode Emoji。采集时可预取素材，也可在编辑器按版式、榜单和导出容量补取。内置主题同时随包提供 QQ 与微信自带表情素材（`qq-faces` / `wechat-faces`），微信自定义贴纸支持按档位按需拉取。
 - **挑主题、拖模块、预览后分享**。分别调整群聊和个人版式，可导出静态站点 ZIP 或生成 PNG 海报。分析在本机完成，分析快照与分享内容分别设置隐私。
@@ -74,7 +76,7 @@
 ## 使用指南
 
 
-1. **下载和启动**。从 [Releases](https://github.com/ZiHuixi/GroupRecap/releases) 下载对应版本的 Windows 完整包并解压，打开 `GroupRecap.exe` 启动工作台。浏览器未自动打开时，访问控制台显示的本机地址。「设置 → 关于与更新」提供版本检查。从旧版升级时请先[备份数据目录](docs/CORPUS-OPERATIONS.md#备份和恢复)并按[更新记录](docs/CHANGELOG.md)迁移；macOS / Linux 可从源码运行并连接外部 NapCat 桥接。
+1. **准备并启动源码版**。本衍生仓库目前公开源码，尚未单独发布 Windows 安装包。准备 Python 3.10+ 和 Node.js 22，按[从源码运行](#从源码运行)安装依赖、构建前端并启动。浏览器未自动打开时，访问控制台显示的本机地址。原群聊功能的完整包和版本更新说明仍以[原项目 Releases](https://github.com/ZiHuixi/GroupRecap/releases)为准；好友年度功能请使用本仓库源码。
 2. **获取群聊记录（QQ / Windows 微信）**。
    - **QQ**：先正常退出另行启动的 QQ。到「聊天记录 → 从 QQ 获取」点「启动连接」，在 QQ 窗口登录。点「读取群列表」，选群和北京时间日期（含起止两天），可勾选「同时预取报告素材」，再点「获取聊天记录」。[获取与续传](docs/NAPCAT_USAGE.md#获取聊天记录) · [外部 NapCat 桥接](docs/NAPCAT_USAGE.md#macos--linux-外部-napcat-桥接模式可选)
    - **Windows 微信**：保持已登录的 Windows 微信 4.x 运行。到「聊天记录 → 从微信获取」点「连接微信并读取群列表」（或选择已有可读的 SQLite 快照清单），选群和日期，预览后确认归档；明文副本按所选群裁剪且退出时自动清理，本机密钥由 Windows DPAPI 保护。[微信获取说明](docs/WECHAT_SNAPSHOT.md)
@@ -86,6 +88,17 @@
 
 遇到采集、分析或导出异常时，可点击界面中的「复制诊断」或在「设置 → 诊断与反馈」按编号排查。[诊断与反馈](docs/DIAGNOSTICS.md)
 
+### 好友年度使用指南
+
+好友年度复用原项目的本机 QQ 连接，不需要把聊天记录上传到第三方服务。请使用 Windows，并按上节先启动应用。
+
+1. **打开好友年度并连接 QQ**。进入左侧「好友年度」，点击「启动连接」，在打开的 QQ 窗口中登录并按提示完成验证。也可以先正常退出另行启动的 QQ，再从这里启动。页面会显示当前连接状态。
+2. **读取并选择好友**。登录后点「读取好友列表」，可按昵称、备注或账号搜索。选择一位好友和要回顾的年份，再点「获取聊天记录」。日期按该自然年统计，读取时长取决于记录数量与 QQ 返回速度。
+3. **等待读取，必要时续传**。读取过程中可暂停；中断后回到相同好友与年份的任务，点击继续即可从本机已保存位置续传。发现历史记录有缺口时，可重新获取以补全，不要为了赶进度反复新建任务。
+4. **打开并翻阅 34 页报告**。任务完成后点「打开年度报告」。报告包含年度总览、完整日历、双方聊天节奏、性格侧写、关系轮廓与阶段、共同词汇、戳拍互动、主要话题、表情与图片、聊天纪录及纪念节点。使用报告底部按钮翻页，或从目录跳转到对应章节。
+5. **查看词语详情并导出**。在高频词云页点击词语可查看总次数和双方使用拆分。点「导出独立 HTML」得到可离线打开的单文件报告；**默认不包含聊天原句**，只有主动勾选「包含聊天原句」后才会导出原句。
+
+好友报告由本机统计生成，**不调用 AI**。其中性格与关系内容只是根据聊天行为生成的趣味画像，不是心理诊断，也不是对现实性格或两人关系的定论。样本过少时，部分页面会显示样本不足或保留空白，这是正常结果。
 
 ## 报告可以看什么
 
@@ -104,7 +117,7 @@
 
 ## 隐私与数据
 
-**请妥善保管原始聊天记录、本地分析结果，以及导出的站点 ZIP、海报和分享链接。** 涉及其他群成员的消息、图片或可识别信息时，请先取得相关成员的许可，再用于分析或分享。发布前请预览并核对实际导出的内容，移除不宜公开的群名、昵称、头像、原文和图片。即使隐藏了名字，独特的措辞、图片或互动统计也可能让熟人认出当事人；不确定能否分享时，请不要公开。
+**请妥善保管原始聊天记录、本地分析结果，以及导出的站点 ZIP、海报、好友年度 HTML 和分享链接。** 涉及其他群成员或好友的消息、图片、昵称、账号及可识别信息时，请先取得相关人员的许可，再用于分析或分享。发布前请预览并核对实际导出的内容，移除不宜公开的群名、昵称、头像、原文和图片。即使隐藏了名字，独特的措辞、图片或互动统计也可能让熟人认出当事人；不确定能否分享时，请不要公开。
 
 **链接未公开，不代表内容受访问控制。** 上传到第三方静态托管、网盘或外部 AI 服务前，请确认平台的可见范围、访问限制、数据留存和删除规则。公开链接可能被转发，内容可能被搜索引擎收录、缓存或下载；撤下原页面也不一定能收回已有副本。第三方服务由各自的平台运营，不属于 GroupRecap；本项目无法控制平台如何保存、处理或传播你上传的内容。请自行确认分享范围并管理已上传的版本。
 
@@ -154,7 +167,7 @@ python -m app.main
 
 | 目录 | 用途 |
 | --- | --- |
-| [`app/`](app/) | `providers / napcat / wechat / ingest / corpus` 负责多源采集与归档，`declare / measure` 定义和计算指标，`view / compose / deliver` 负责展示与交付。 |
+| [`app/`](app/) | `providers / napcat / wechat / ingest / corpus` 负责多源采集与归档，`friends` 负责好友记录续传和双人年度报告，`declare / measure` 定义和计算指标，`view / compose / deliver` 负责展示与交付。 |
 | [`web/`](web/) | Vue 工作台、报告编辑器、素材和导出界面。 |
 | [`templates/`](templates/) | 两套内置主题、共享运行时和主题开发套件。 |
 | [`tools/`](tools/) 和 [`tests/`](tests/) | 开发工具、打包、数据维护和回归测试。 |
@@ -172,14 +185,16 @@ python tools/build_analysis_methods.py --check-catalog
 
 Ruff 由 `.[lint]` 安装。前后端联调、浏览器检查、签名与 Windows 打包见[开发说明](docs/DEVELOPMENT.md)。仓库内的 Agent 协作流程见 [AGENTS.md](AGENTS.md)。
 
-## 开发协作
+## 原项目开发协作
 
-项目由 **GPT-6.2-sol**、**GPT-6.1-sol**、**DeepSeek-V4.1-Flash-1017**、**GPT-6-Astra**、**Gemini-4-Hydrogen**、**Gemini-4-Neon** 和 **Claude-Opus-5.5** 参与开发。**ZiHuixi** 和 **yujingkun1** 在旁协助。
+原项目由 **GPT-6.2-sol**、**GPT-6.1-sol**、**DeepSeek-V4.1-Flash-1017**、**GPT-6-Astra**、**Gemini-4-Hydrogen**、**Gemini-4-Neon** 和 **Claude-Opus-5.5** 参与开发。**ZiHuixi** 和 **yujingkun1** 在旁协助。好友年度及本仓库后续修改请见本仓库提交记录。
 
 ## 许可、致谢与反馈
 
-GroupRecap 采用 **GNU GPL v3.0（GPL-3.0-only）**。版权所有 © 2026 ZiHuixi 与 yujingkun1。[许可证正文](LICENSE)
+本衍生仓库继续采用 **GNU GPL v3.0（GPL-3.0-only）**。原项目版权所有 © 2026 **ZiHuixi** 与 **yujingkun1**。[许可证正文](LICENSE)
+
+**特别感谢原项目 [ZiHuixi/GroupRecap](https://github.com/ZiHuixi/GroupRecap)**。本仓库以其源码、群聊分析流程、NapCat 连接方式和报告设计为学习参考，在其基础上增加好友私聊年度总结。上游项目与本衍生版本相互独立，问题反馈请分别提交到对应仓库。
 
 感谢 [NapCat](app/napcat/NAPCAT-LICENSE)、[jieba-fast](https://github.com/deepcs233/jieba_fast)、[FastAPI](https://fastapi.tiangolo.com/)、[Vue.js](https://vuejs.org/)、[python-zstandard](https://python-zstandard.readthedocs.io/)、[Pillow](https://python-pillow.org/)、[Apache ECharts](templates/_shared/CHARTS-NOTICES.txt)、[qrcode-generator](templates/standard/vendor/qrcode-LICENSE.txt)、[QFace](templates/_shared/assets/qq-faces/NOTICE.md)、[微信自带表情](templates/_shared/assets/wechat-faces/NOTICE.md)、[Unicode Emoji 数据](app/measure/toolkit/UNICODE-LICENSE.txt)、[Fluent Emoji](templates/emoji-pop/assets/FLUENT-EMOJI-LICENSE.txt)、[Inter](templates/standard/assets/fonts/OFL.txt)、[Noto Sans SC](templates/standard/assets/fonts/NotoSansSC-OFL.txt) 和 [tiktoken](app/deliver/ai_data/TIKTOKEN-LICENSE.txt)。第三方组件与素材随各自声明分发。
 
-[问题与建议](https://github.com/ZiHuixi/GroupRecap/issues/new/choose) · [安全反馈](SECURITY.md) · [更新记录](docs/CHANGELOG.md)
+[本衍生版问题与建议](https://github.com/fenghuaNP/GroupRecap/issues) · [原项目](https://github.com/ZiHuixi/GroupRecap) · [安全反馈](SECURITY.md) · [更新记录](docs/CHANGELOG.md)

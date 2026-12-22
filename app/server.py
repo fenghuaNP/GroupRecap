@@ -42,11 +42,13 @@ from .api.ai_manual import router as ai_manual_router
 from .deliver.ai_jobs import Jobs as AiCopyJobs
 from .api.media import router as media_router
 from .api.napcat import router as napcat_router
+from .api.friends import router as friends_router
 from .api.providers import router as providers_router
 from .api.diagnostics import DiagnosticHTTPError, from_request, router as diagnostics_router
 from .api.wechat import Workspace as WeChatWorkspace, router as wechat_router
 from .napcat.runtime import AUTO_PREPARE_SETTING, Runtime, error_message as napcat_error_message
 from .napcat.history import Tasks
+from .friends.history import FriendTasks
 from contextlib import asynccontextmanager, suppress
 from starlette.concurrency import run_in_threadpool
 from .infra import db as db_module
@@ -79,6 +81,7 @@ def create_app(data_dir: Optional[str] = None, *, auto_check_updates: bool = Fal
 
     runtime = Runtime(data_paths)
     history_tasks = Tasks(runtime, recover=trial_event is None)
+    friend_tasks = FriendTasks(runtime)
     ai_copy_jobs = AiCopyJobs(database, data_paths)
     export_jobs = ExportJobs(data_paths.root)
     trial_ready = threading.Event()
@@ -135,6 +138,7 @@ def create_app(data_dir: Optional[str] = None, *, auto_check_updates: bool = Fal
                        ('analysis', app.state.analysis_supervisor.close, (), None, 'worker_cleanup'),
                        ('ai', ai_copy_jobs.close, (), None, 'ai_request'),
                        ('acquire', history_tasks.close, (), 'napcat', 'bridge_request'),
+                       ('acquire', friend_tasks.close, (), 'napcat', 'bridge_request'),
                        ('acquire', runtime.close, (), 'napcat', 'runtime_start'),
                        ('archive', app.state.wechat.close, (data_paths,), 'wechat', 'cleanup'))
             for component, close, args, provider, failure_stage in actions:
@@ -164,6 +168,7 @@ def create_app(data_dir: Optional[str] = None, *, auto_check_updates: bool = Fal
     app.state.media_jobs = JobRegistry()
     app.state.napcat = runtime
     app.state.napcat_tasks = history_tasks
+    app.state.friend_tasks = friend_tasks
     app.state.wechat = WeChatWorkspace()
     app.state.text_review_sources = ReviewSourceCache()
 
@@ -209,6 +214,7 @@ def create_app(data_dir: Optional[str] = None, *, auto_check_updates: bool = Fal
     app.include_router(ai_manual_router)
     app.include_router(media_router)
     app.include_router(napcat_router)
+    app.include_router(friends_router)
     app.include_router(providers_router)
     app.include_router(diagnostics_router)
     app.include_router(wechat_router)

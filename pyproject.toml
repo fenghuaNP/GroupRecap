@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "grouprecap"
 dynamic = ["version"]
-description = "QQ 与 Windows 微信群聊回顾生成器：本地归档、版本化消息库、离线分析与原文审核、站点 ZIP 与海报导出"
+description = "QQ 与 Windows 微信群聊及 QQ 好友年度回顾：本地归档、离线分析、原文审核、静态站点、海报与独立 HTML 报告"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "GPL-3.0-only" }
@@ -59,9 +59,9 @@ lint = ["ruff>=0.5"]
 grouprecap = "app.main:main"
 
 [project.urls]
-Homepage = "https://github.com/ZiHuixi/GroupRecap"
-Source = "https://github.com/ZiHuixi/GroupRecap"
-Issues = "https://github.com/ZiHuixi/GroupRecap/issues"
+Homepage = "https://github.com/fenghuaNP/GroupRecap"
+Source = "https://github.com/fenghuaNP/GroupRecap"
+Issues = "https://github.com/fenghuaNP/GroupRecap/issues"
 
 [tool.setuptools]
 include-package-data = true
