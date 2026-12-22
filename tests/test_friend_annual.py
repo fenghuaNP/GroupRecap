@@ -399,7 +399,10 @@ def test_friend_api_end_to_end_with_synthetic_empty_history(tmp_path):
         })
         assert created.status_code == 200, created.text
         ident = created.json()['id']
-        tasks.thread.join(5)
+        thread = tasks.thread
+        assert thread is not None
+        thread.join(30)
+        assert not thread.is_alive(), '好友空历史读取未在 30 秒内完成'
         assert http.get(f'/api/friends/tasks/{ident}').json()['status'] == 'complete'
         summary = http.post(f'/api/friends/tasks/{ident}/summary')
         assert summary.status_code == 200
