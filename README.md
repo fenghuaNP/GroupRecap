@@ -76,7 +76,7 @@
 ## 使用指南
 
 
-1. **准备并启动源码版**。本衍生仓库目前公开源码，尚未单独发布 Windows 安装包。准备 Python 3.10+ 和 Node.js 22，按[从源码运行](#从源码运行)安装依赖、构建前端并启动。浏览器未自动打开时，访问控制台显示的本机地址。原群聊功能的完整包和版本更新说明仍以[原项目 Releases](https://github.com/ZiHuixi/GroupRecap/releases)为准；好友年度功能请使用本仓库源码。
+1. **下载并启动 Windows 完整包（推荐）**。从[本衍生版 Releases](https://github.com/fenghuaNP/GroupRecap/releases)下载 `GroupRecap-v1.1.4-win64.zip`，完整解压到普通目录后双击 `GroupRecap.exe`，无需安装 Python 或 Node.js。请保留同级运行文件，不要只复制 exe。需要修改源码时，准备 Python 3.10+ 和 Node.js 22，按[从源码运行](#从源码运行)安装依赖、构建前端并启动。浏览器未自动打开时，访问控制台显示的本机地址。
 2. **获取群聊记录（QQ / Windows 微信）**。
    - **QQ**：先正常退出另行启动的 QQ。到「聊天记录 → 从 QQ 获取」点「启动连接」，在 QQ 窗口登录。点「读取群列表」，选群和北京时间日期（含起止两天），可勾选「同时预取报告素材」，再点「获取聊天记录」。[获取与续传](docs/NAPCAT_USAGE.md#获取聊天记录) · [外部 NapCat 桥接](docs/NAPCAT_USAGE.md#macos--linux-外部-napcat-桥接模式可选)
    - **Windows 微信**：保持已登录的 Windows 微信 4.x 运行。到「聊天记录 → 从微信获取」点「连接微信并读取群列表」（或选择已有可读的 SQLite 快照清单），选群和日期，预览后确认归档；明文副本按所选群裁剪且退出时自动清理，本机密钥由 Windows DPAPI 保护。[微信获取说明](docs/WECHAT_SNAPSHOT.md)
