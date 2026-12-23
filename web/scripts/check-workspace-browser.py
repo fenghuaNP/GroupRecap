@@ -94,6 +94,11 @@ def main():
                           'message': 'QQ 已连接' if napcat_ready else 'QQ 未连接'})
         if path == '/napcat/groups':
             return reply([dict(GROUP, members=8, avatar='')] if napcat_ready else [])
+        if path == '/friends/list':
+            return reply([{'id': '200002', 'uid': 'friend-fixture', 'nickname': '好友昵称',
+                           'remark': '测试好友', 'name': '测试好友'}] if napcat_ready else [])
+        if path == '/friends/tasks':
+            return reply([])
         if path == '/napcat/tasks':
             if history_queries_fail:
                 return reply({'detail': '记录读取失败'}, 503)
@@ -381,6 +386,17 @@ def main():
             assert not errors, errors
             browser.close()
             print('AI profile browser checks passed')
+            return
+        page.goto(BASE + '#/friends')
+        expect(page.get_by_role('heading', name='好友年度', exact=True)).to_be_visible()
+        expect(page.get_by_role('link', name='连接设置', exact=True)).to_be_visible()
+        expect(page.locator('.app-diagnostic')).to_have_count(0)
+        page.get_by_role('link', name='连接设置', exact=True).click()
+        expect(page).to_have_url(BASE + '#/qq')
+        assert not errors, errors
+        if '--friends-only' in sys.argv:
+            browser.close()
+            print('Friend page browser checks passed: render and connection settings navigation')
             return
         page.goto(BASE)
         expect(page.get_by_text('还没有自己的报告', exact=True)).to_be_visible()

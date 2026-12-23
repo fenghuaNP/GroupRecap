@@ -226,7 +226,7 @@ onBeforeUnmount(() => { closed = true; clearTimeout(timer); clearTimeout(connect
         <div class="friend-connection-actions">
           <button v-if="!connection?.running && !connection?.connected" class="btn btn-primary" :disabled="connectionBusy || !connection?.prepared" @click="changeConnection('/start')">{{ connectionBusy ? '正在启动…' : '启动 QQ 连接' }}</button>
           <button v-else class="btn" :disabled="connectionBusy" @click="changeConnection('/stop')">{{ connectionBusy ? '正在停止…' : '停止连接' }}</button>
-          <RouterLink class="btn btn-sm" :to="{ name: 'new' }">连接设置</RouterLink>
+          <RouterLink class="btn btn-sm" :to="{ name: 'qq' }">连接设置</RouterLink>
         </div>
       </div>
       <div v-else class="friend-online">
